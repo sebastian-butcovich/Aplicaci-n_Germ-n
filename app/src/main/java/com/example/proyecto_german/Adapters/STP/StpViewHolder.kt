@@ -2,7 +2,7 @@ package com.example.proyecto_german.Adapters.STP
 
 import android.view.View
 import androidx.recyclerview.widget.RecyclerView
-import com.example.proyecto_german.Model.GolpesStp
+import com.example.proyecto_german.Model.Perforacion.GolpesStp
 import com.example.proyecto_german.databinding.ItemStpBinding
 
 class StpViewHolder(view: View): RecyclerView.ViewHolder(view) {

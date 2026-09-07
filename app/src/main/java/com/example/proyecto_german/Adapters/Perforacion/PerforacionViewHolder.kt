@@ -2,7 +2,7 @@ package com.example.proyecto_german.Adapters.Perforacion
 
 import android.view.View
 import androidx.recyclerview.widget.RecyclerView
-import com.example.proyecto_german.Model.Perforacion
+import com.example.proyecto_german.Model.Perforacion.Perforacion
 import com.example.proyecto_german.databinding.ItemPerforacionBinding
 import com.example.proyecto_german.Util.aTextoFormato
 

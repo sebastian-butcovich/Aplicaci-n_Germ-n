@@ -1,7 +1,7 @@
 package com.example.proyecto_german.Util
 
-import com.example.proyecto_german.Model.GolpesStp
-import com.example.proyecto_german.Model.Profundidad
+import com.example.proyecto_german.Model.Perforacion.GolpesStp
+import com.example.proyecto_german.Model.Perforacion.Profundidad
 import com.example.proyecto_german.Model.Temporales.ProfundidadConGolpes
 
 

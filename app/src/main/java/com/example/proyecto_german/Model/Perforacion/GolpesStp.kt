@@ -1,8 +1,7 @@
-package com.example.proyecto_german.Model
+package com.example.proyecto_german.Model.Perforacion
 
 import androidx.room.Entity
 import androidx.room.ForeignKey
-import androidx.room.ForeignKey.Companion.CASCADE
 import androidx.room.PrimaryKey
 
 @Entity(tableName = "golpesStp",
@@ -11,7 +10,7 @@ import androidx.room.PrimaryKey
             entity = Profundidad::class,
             parentColumns = ["id"],
             childColumns = ["profundidadId"],
-            onDelete = CASCADE
+            onDelete = ForeignKey.CASCADE
         )
     ])
 data class GolpesStp(

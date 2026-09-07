@@ -3,8 +3,8 @@ package com.example.proyecto_german.Util
 import android.content.Context
 import android.content.Intent
 import androidx.core.content.FileProvider
-import com.example.proyecto_german.Model.Perforacion
-import com.example.proyecto_german.Model.Profundidad
+import com.example.proyecto_german.Model.Perforacion.Perforacion
+import com.example.proyecto_german.Model.Perforacion.Profundidad
 //import com.example.proyecto_german.Model.Sucs
 import com.example.proyecto_german.Model.Temporales.ProfundidadConGolpes
 import org.apache.poi.ss.util.CellRangeAddress

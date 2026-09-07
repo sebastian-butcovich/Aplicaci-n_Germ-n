@@ -2,18 +2,16 @@ package com.example.proyecto_german.Fragments
 
 import android.app.DatePickerDialog
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.Button
-import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import com.example.proyecto_german.Data.Application.PerforacionesApplication
-import com.example.proyecto_german.Model.Perforacion
+import com.example.proyecto_german.Model.Perforacion.Perforacion
 import com.example.proyecto_german.R
 import com.example.proyecto_german.Repository.PerforacionRepository
 import com.example.proyecto_german.Util.configurarLimitesMaximoDouble

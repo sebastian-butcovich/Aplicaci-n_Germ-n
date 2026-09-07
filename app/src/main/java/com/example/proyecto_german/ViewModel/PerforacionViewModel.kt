@@ -4,9 +4,9 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.proyecto_german.Model.GolpesStp
-import com.example.proyecto_german.Model.Perforacion
-import com.example.proyecto_german.Model.Profundidad
+import com.example.proyecto_german.Model.Perforacion.GolpesStp
+import com.example.proyecto_german.Model.Perforacion.Perforacion
+import com.example.proyecto_german.Model.Perforacion.Profundidad
 import com.example.proyecto_german.Model.Temporales.ProfundidadConGolpes
 import com.example.proyecto_german.Repository.PerforacionRepository
 import kotlinx.coroutines.launch
@@ -63,6 +63,7 @@ class PerforacionViewModel(
     fun agregarPerforacion() {
         val perforacion = _perforacion.value ?: return
         val profundidades = profundidadesConGolpes.value.orEmpty()
+        calcularProfundidadCompleta(perforacion,profundidades);
         viewModelScope.launch {
             if (perforacion.id == 0L) {
                 repository.guardarPerforacionConProfundiades(perforacion, profundidades)
@@ -290,5 +291,18 @@ class PerforacionViewModel(
          }
     fun limpiarProfundidades(){
         _profundidadGolpes.value = emptyList()
+    }
+    //La idea de está función es actualizar la profundidad de una Perforación en base a los datos completos cargados.
+    //Es decir que si cargaste una profundidad la perforación lo refleje con su profundidad final
+    private fun calcularProfundidadCompleta(perforacion: Perforacion, listProfundidadConGolpes: List<ProfundidadConGolpes>): Perforacion{
+        var profundidadMaxima:Double = -1.0;
+        for(pcg in listProfundidadConGolpes){
+            for(golpe in pcg.golpes){
+                if(golpe.profundidad_final > profundidadMaxima){
+                    profundidadMaxima = golpe.profundidad_final;
+                }
+            }
+        }
+        return perforacion.copy(profundidadMetros = profundidadMaxima)
     }
 }

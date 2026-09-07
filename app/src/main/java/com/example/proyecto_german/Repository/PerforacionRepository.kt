@@ -1,9 +1,9 @@
 package com.example.proyecto_german.Repository
 
 import com.example.proyecto_german.Data.Dao.PerforacionDAO
-import com.example.proyecto_german.Model.GolpesStp
-import com.example.proyecto_german.Model.Perforacion
-import com.example.proyecto_german.Model.Profundidad
+import com.example.proyecto_german.Model.Perforacion.GolpesStp
+import com.example.proyecto_german.Model.Perforacion.Perforacion
+import com.example.proyecto_german.Model.Perforacion.Profundidad
 import com.example.proyecto_german.Model.Temporales.ProfundidadConGolpes
 
 class PerforacionRepository(private val dao: PerforacionDAO) {

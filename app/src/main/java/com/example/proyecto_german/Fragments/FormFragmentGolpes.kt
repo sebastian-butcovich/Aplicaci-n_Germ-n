@@ -10,7 +10,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import com.example.proyecto_german.Data.Application.PerforacionesApplication
-import com.example.proyecto_german.Model.GolpesStp
+import com.example.proyecto_german.Model.Perforacion.GolpesStp
 import com.example.proyecto_german.R
 import com.example.proyecto_german.Repository.PerforacionRepository
 import com.example.proyecto_german.Util.actualizarProfundidadFinalEnBaseAlInicial

@@ -1,4 +1,4 @@
-package com.example.proyecto_german.Model
+package com.example.proyecto_german.Model.Perforacion
 
 import androidx.room.Embedded
 import androidx.room.Relation

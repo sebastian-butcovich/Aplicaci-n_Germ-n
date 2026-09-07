@@ -2,7 +2,7 @@ package com.example.proyecto_german.Adapters.Profundidad
 
 import android.view.View
 import androidx.recyclerview.widget.RecyclerView
-import com.example.proyecto_german.Model.Profundidad
+import com.example.proyecto_german.Model.Perforacion.Profundidad
 import com.example.proyecto_german.databinding.ItemProfundidadBinding
 
 class ProfundidadViewHolder(view: View): RecyclerView.ViewHolder(view) {

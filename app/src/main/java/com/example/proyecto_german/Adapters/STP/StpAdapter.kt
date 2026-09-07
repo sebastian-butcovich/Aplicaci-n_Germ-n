@@ -3,7 +3,7 @@ package com.example.proyecto_german.Adapters.STP
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.example.proyecto_german.Model.GolpesStp
+import com.example.proyecto_german.Model.Perforacion.GolpesStp
 import com.example.proyecto_german.R
 
 class StpAdapter(var golpes:List<GolpesStp>, private val onClickListener: (GolpesStp)-> Unit,

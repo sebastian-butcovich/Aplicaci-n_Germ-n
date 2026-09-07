@@ -1,4 +1,4 @@
-package com.example.proyecto_german.Model
+package com.example.proyecto_german.Model.Perforacion
 
 import androidx.room.Entity
 import androidx.room.ForeignKey
@@ -26,10 +26,3 @@ data class Profundidad (
     val profundidadInicial:Double?=0.0,
     val profundidadFinal:Double?=0.0
 )
-//enum class Sucs{
-//    VACIO,
-//    CH,
-//    MH,
-//    SM,
-//    GP,
-//}

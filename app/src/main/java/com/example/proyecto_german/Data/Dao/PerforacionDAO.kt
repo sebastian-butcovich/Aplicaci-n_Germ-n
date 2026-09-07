@@ -5,10 +5,10 @@ import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Update
-import com.example.proyecto_german.Model.GolpesStp
-import com.example.proyecto_german.Model.PerforacionConProfundidadesModel
-import com.example.proyecto_german.Model.Perforacion
-import com.example.proyecto_german.Model.Profundidad
+import com.example.proyecto_german.Model.Perforacion.GolpesStp
+import com.example.proyecto_german.Model.Perforacion.PerforacionConProfundidadesModel
+import com.example.proyecto_german.Model.Perforacion.Perforacion
+import com.example.proyecto_german.Model.Perforacion.Profundidad
 import com.example.proyecto_german.Model.Temporales.ProfundidadConGolpes
 
 @Dao
