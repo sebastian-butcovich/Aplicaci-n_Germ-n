@@ -240,7 +240,10 @@ class FormFragmentProfundidad : Fragment() {
                 dialog.show()
             },
             viewModel.modoProfundidadActual == PerforacionViewModel.ModoProfundidad.VER)
-        binding.listaSpt.layoutManager = LinearLayoutManager(requireContext())
+        binding.listaSpt.layoutManager = LinearLayoutManager(requireContext()).apply {
+            reverseLayout = true
+            stackFromEnd = true
+        }
         binding.listaSpt.adapter = adapter
     }
 
