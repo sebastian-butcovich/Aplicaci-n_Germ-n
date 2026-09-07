@@ -170,9 +170,13 @@ class FormFragmentProfundidad : Fragment() {
 
     private fun accionarCheckBox() {
         val check = binding.root.findViewById<CheckBox>(R.id.checkGolpes)
-       check.setOnClickListener {
-          mostrarInputsProfundidades()
-       }
+        if(viewModel.golpesActuales.isEmpty()){
+            check.setOnClickListener {
+                mostrarInputsProfundidades()
+            }
+        }else{
+            check.visibility = View.GONE
+        }
     }
 
     private fun mostrarInputsProfundidades() {
@@ -295,9 +299,8 @@ class FormFragmentProfundidad : Fragment() {
         if(viewModel.modoProfundidadActual == PerforacionViewModel.ModoProfundidad.CREAR){
             viewModel.profundidadActual = profundidad
         }else{
-            val golpes = viewModel.golpesActuales.filter {
-                it.id == 0L
-            }.map {
+            //¿Por qué los filtro?
+            val golpes = viewModel.golpesActuales.map {
                 golpe->
                     golpe.copy(
                         id= golpe.id,
