@@ -13,3 +13,56 @@
 .externalNativeBuild
 .cxx
 local.properties
+# Built application files
+*.apk
+*.aar
+*.ap_
+*.aab
+
+# Files for the ART/Dalvik VM
+*.dex
+
+# Java class files
+*.class
+
+# Generated files
+bin/
+gen/
+out/
+build/
+.gradle/
+
+# Android Studio / IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local configuration file (sdk location, etc.)
+local.properties
+
+# Log Files
+*.log
+
+# Android Studio Profiler traces
+*.trace
+
+# Keystore files (¡IMPORTANTE! NUNCA subir las claves de firma)
+*.jks
+*.keystore
+*.pepk
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+
+# Google Services (Opcional: Si manejas proyectos con Firebase/APIs públicas y privadas)
+# google-services.json
+
+# OS specific
+.DS_Store
+Thumbs.db

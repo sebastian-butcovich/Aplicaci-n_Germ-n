@@ -61,9 +61,9 @@ class PerforacionViewModel(
     }
 
     fun agregarPerforacion() {
-        val perforacion = _perforacion.value ?: return
+        var perforacion = _perforacion.value ?: return
         val profundidades = profundidadesConGolpes.value.orEmpty()
-        calcularProfundidadCompleta(perforacion,profundidades);
+        perforacion = calcularProfundidadCompleta(perforacion,profundidades)
         viewModelScope.launch {
             if (perforacion.id == 0L) {
                 repository.guardarPerforacionConProfundiades(perforacion, profundidades)
@@ -254,15 +254,21 @@ class PerforacionViewModel(
                 it.id == 0L
             }.map { golpe ->
                 golpe.copy()
-
             }
             //Actualizar profundidad incial y final
             repository.agregarGolpe(golpesAgregar)
-            repository.actualizarProfundidad(profundidad)
+            if(golpes.isNotEmpty()){
+                val (profunidadInicial,profundidadFinal) = deteminarGolpeMenosyMasProfundo(golpes)
+                repository.actualizarProfundidad(profundidad.copy(profundidadInicial = profunidadInicial, profundidadFinal = profundidadFinal))
+            }
             profundidadActual = profundidad
             val perforacion = _perforacion.value ?: return@launch
             val nuevaLista = obtenerProfundidadesYGolpesDeUnaPerforacion(perforacion.id)
             _profundidadGolpes.value = nuevaLista.toMutableList()
+            //Recalcula la profundidad máxima
+            val nuevaPerforacion = calcularProfundidadCompleta(perforacion,_profundidadGolpes.value!!);
+            //La actualiza en la profundidad
+            actualizarPerforacion(nuevaPerforacion)
             profundidadActual = null
         }
     }
@@ -297,6 +303,10 @@ class PerforacionViewModel(
     private fun calcularProfundidadCompleta(perforacion: Perforacion, listProfundidadConGolpes: List<ProfundidadConGolpes>): Perforacion{
         var profundidadMaxima:Double = -1.0;
         for(pcg in listProfundidadConGolpes){
+
+            if(pcg.profundidad.profundidadFinal != null && pcg.profundidad.profundidadFinal > profundidadMaxima){
+                profundidadMaxima = pcg.profundidad.profundidadFinal;
+            }
             for(golpe in pcg.golpes){
                 if(golpe.profundidad_final > profundidadMaxima){
                     profundidadMaxima = golpe.profundidad_final;
@@ -304,5 +314,18 @@ class PerforacionViewModel(
             }
         }
         return perforacion.copy(profundidadMetros = profundidadMaxima)
+    }
+    private fun deteminarGolpeMenosyMasProfundo(golpes:List<GolpesStp>):Pair<Double,Double>{
+        var profundidadInicial = Double.MAX_VALUE
+        var profundidadFinal = Double.MIN_VALUE
+        for(golpe in golpes){
+            if(golpe.profundidad_inicial < profundidadInicial){
+                profundidadInicial = golpe.profundidad_inicial
+            }
+            if(golpe.profundidad_final > profundidadFinal){
+                profundidadFinal = golpe.profundidad_final
+            }
+        }
+        return Pair(profundidadInicial,profundidadFinal)
     }
 }

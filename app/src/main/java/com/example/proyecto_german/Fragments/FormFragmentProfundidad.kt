@@ -169,9 +169,13 @@ class FormFragmentProfundidad : Fragment() {
 
     private fun accionarCheckBox() {
         val check = binding.root.findViewById<CheckBox>(R.id.checkGolpes)
-       check.setOnClickListener {
-          mostrarInputsProfundidades()
-       }
+        if(viewModel.golpesActuales.isEmpty()){
+            check.setOnClickListener {
+                mostrarInputsProfundidades()
+            }
+        }else{
+            check.visibility = View.GONE
+        }
     }
 
     private fun mostrarInputsProfundidades() {
@@ -235,12 +239,15 @@ class FormFragmentProfundidad : Fragment() {
                 dialog.show()
             },
             viewModel.modoProfundidadActual == PerforacionViewModel.ModoProfundidad.VER)
-        binding.listaSpt.layoutManager = LinearLayoutManager(requireContext())
+        binding.listaSpt.layoutManager = LinearLayoutManager(requireContext()).apply {
+            reverseLayout = true
+            stackFromEnd = true
+        }
         binding.listaSpt.adapter = adapter
     }
 
     private fun onItemSelected(golpe: GolpesStp) {
-        Toast.makeText(requireContext(),"Seleccionaste un item",Toast.LENGTH_SHORT).show()
+        Toast.makeText(requireContext(),"Seleccionaste un item ${golpe.numero_muestra}",Toast.LENGTH_SHORT).show()
     }
 
     private fun botonAgregar() {
@@ -294,9 +301,8 @@ class FormFragmentProfundidad : Fragment() {
         if(viewModel.modoProfundidadActual == PerforacionViewModel.ModoProfundidad.CREAR){
             viewModel.profundidadActual = profundidad
         }else{
-            val golpes = viewModel.golpesActuales.filter {
-                it.id == 0L
-            }.map {
+            //¿Por qué los filtro?
+            val golpes = viewModel.golpesActuales.map {
                 golpe->
                     golpe.copy(
                         id= golpe.id,

@@ -93,7 +93,10 @@ class FormFragmentProfundidades: Fragment() {
                 val dialog: AlertDialog = builder.create()
                 dialog.show()
             })
-        binding.listaProfundidad.layoutManager = LinearLayoutManager(requireContext())
+        binding.listaProfundidad.layoutManager = LinearLayoutManager(requireContext()).apply {
+            reverseLayout = true
+            stackFromEnd = true
+        }
         binding.listaProfundidad.adapter = adapter
     }
     fun onItemSelected(profundidad: Profundidad){
