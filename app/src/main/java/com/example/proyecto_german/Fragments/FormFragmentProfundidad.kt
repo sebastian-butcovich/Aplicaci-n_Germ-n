@@ -248,7 +248,7 @@ class FormFragmentProfundidad : Fragment() {
     }
 
     private fun onItemSelected(golpe: GolpesStp) {
-        Toast.makeText(requireContext(),"Seleccionaste un item",Toast.LENGTH_SHORT).show()
+        Toast.makeText(requireContext(),"Seleccionaste un item ${golpe.numero_muestra}",Toast.LENGTH_SHORT).show()
     }
 
     private fun botonAgregar() {
