@@ -3,7 +3,7 @@
              xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main_graph"
-    app:startDestination="@id/homeFragment">
+    app:startDestination="@id/clientesFragment">
 
     <fragment
         android:id="@+id/formFragment"
@@ -50,6 +50,24 @@
             app:destination="@id/formFragmentProfundidad" />
         <action
             android:id="@+id/action_formFragmentProfundidades_to_homeFragment"
+            app:destination="@id/homeFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/clientesFragment"
+        android:name="com.example.proyecto_german.Fragments.ClientesFragment"
+        android:label="fragment_clientes"
+        tools:layout="@layout/fragment_clientes" >
+        <action
+            android:id="@+id/action_clientesFragment_to_proyectosFragment"
+            app:destination="@id/proyectosFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/proyectosFragment"
+        android:name="com.example.proyecto_german.Fragments.ProyectosFragment"
+        android:label="fragment_proyectos"
+        tools:layout="@layout/fragment_proyectos" >
+        <action
+            android:id="@+id/action_proyectosFragment_to_homeFragment"
             app:destination="@id/homeFragment" />
     </fragment>
 </navigation>
