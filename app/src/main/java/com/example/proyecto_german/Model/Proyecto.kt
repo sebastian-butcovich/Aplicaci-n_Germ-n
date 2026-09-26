@@ -12,7 +12,7 @@ import androidx.room.Relation
         ForeignKey(
             entity = Cliente::class,
             parentColumns = ["id"],
-            childColumns = ["id"],
+            childColumns = ["clienteId"],
             onDelete = ForeignKey.CASCADE
         )
     ]
@@ -21,13 +21,14 @@ data class Proyecto(
     @PrimaryKey(autoGenerate = true)
     val id: Long,
     val nombre: String,
+    val clienteId:Long
 )
 data class ClienteConProyecto(
     @Embedded
     val cliente: Cliente,
     @Relation(
         parentColumn = "id",
-        entityColumn = "id"
+        entityColumn = "clienteId"
     )
     val proyecto: List<Proyecto>
 )

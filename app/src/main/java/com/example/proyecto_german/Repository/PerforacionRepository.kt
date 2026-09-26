@@ -7,9 +7,6 @@ import com.example.proyecto_german.Model.Perforacion.Profundidad
 import com.example.proyecto_german.Model.Temporales.ProfundidadConGolpes
 
 class PerforacionRepository(private val dao: PerforacionDAO) {
-    suspend fun guardarPerforacion(perforacion: Perforacion){
-        val perforacionId = dao.agregarPerforacion(perforacion)
-    }
     suspend fun guardarPerforacionConProfundiades(
         perforacion: Perforacion,
         profundiadConGolpes:List<ProfundidadConGolpes>

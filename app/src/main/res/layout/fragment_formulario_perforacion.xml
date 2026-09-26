@@ -24,20 +24,67 @@
             android:textSize="28sp"
             android:textStyle="bold" />
 
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/contenedor_input_cliente"
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+<!--        <com.google.android.material.textfield.TextInputLayout-->
+<!--            android:id="@+id/contenedor_input_cliente"-->
+<!--            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_marginBottom="16dp"-->
+<!--            app:endIconMode="clear_text">-->
+            <!--Input Cliente viejo-->
+<!--            <com.google.android.material.textfield.TextInputEditText-->
+<!--                android:id="@+id/input_cliente"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:hint="Cliente"-->
+<!--                android:inputType="text" />-->
+            <!--Input Cliente nuevo -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            app:endIconMode="clear_text">
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/input_cliente"
+            android:orientation="vertical"
+            android:padding="2dp">
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Cliente"
-                android:inputType="text" />
-        </com.google.android.material.textfield.TextInputLayout>
+                android:orientation="horizontal">
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/contenedorInputCliente"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                    android:layout_weight="1">
+                <AutoCompleteTextView
+                    android:id="@+id/autoCompleteTextCliente"
+                    android:labelFor="@+id/contenedorInputCliente"
+                    android:layout_width="match_parent"
+                    android:hint="Selecciona o agrega un cliente"
+                    android:layout_height="wrap_content"
+                    android:completionThreshold="1"/>
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center">
+                <Button
+                    android:id="@+id/btnAgregarCliente"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:visibility="gone"
+                    android:text="Agregar"/>
+                <Button
+                    android:id="@+id/btnCerrarAgregarCliente"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:visibility="gone"
+                    android:text="Cerrar"/>
+            </LinearLayout>
+        </LinearLayout>
+
+       <!-- </com.google.android.material.textfield.TextInputLayout>-->
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/contenedor_input_atencion"

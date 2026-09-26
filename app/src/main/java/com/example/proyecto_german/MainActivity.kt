@@ -34,8 +34,8 @@ class MainActivity : AppCompatActivity() {
             val currentId = navController.currentDestination?.id
             when (item.itemId) {
                 R.id.menu_home -> {
-                    if (currentId != R.id.homeFragment) {
-                        navController.navigate(R.id.homeFragment)
+                    if (currentId != R.id.clientesFragment ) {
+                        navController.navigate(R.id.clientesFragment)
                     }
                     true
                 }
@@ -78,6 +78,18 @@ class MainActivity : AppCompatActivity() {
                     val item = binding.navView.menu.findItem(R.id.menu_registro)
                     item.setIcon(R.drawable.form_icon_stp)
                     item.title = "Registro Profundidad"
+                }
+                R.id.clientesFragment -> {
+                    binding.navView.selectedItemId = R.id.menu_home
+                    val item = binding.navView.menu.findItem(R.id.menu_home)
+                    item.setIcon(R.drawable.icono_cliente_2)
+                    item.title = "Clientes"
+                }
+                R.id.proyectosFragment->{
+                    binding.navView.selectedItemId = R.id.menu_home
+                    val item = binding.navView.menu.findItem(R.id.menu_home)
+                    item.setIcon(R.drawable.icono_proyectos)
+                    item.title = "Proyectos"
                 }
             }
         }

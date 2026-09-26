@@ -8,4 +8,8 @@
         android:id="@+id/menu_registro"
         android:icon="@drawable/registrar"
         android:title="@string/registro"/>
+    <item
+        android:id="@+id/menu_configuracion"
+        android:icon="@drawable/engranaje"
+        android:title="@string/configuracion"/>
 </menu>

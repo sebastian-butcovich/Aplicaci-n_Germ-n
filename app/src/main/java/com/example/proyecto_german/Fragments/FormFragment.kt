@@ -11,6 +11,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import com.example.proyecto_german.Data.Application.PerforacionesApplication
+import com.example.proyecto_german.Model.Cliente
 import com.example.proyecto_german.Model.Perforacion.Perforacion
 import com.example.proyecto_german.R
 import com.example.proyecto_german.Repository.PerforacionRepository
@@ -24,19 +25,25 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
+import com.example.proyecto_german.Repository.ClienteProyectoRepository
+import com.example.proyecto_german.ViewModel.ClienteProyectoModelFactory
+import com.example.proyecto_german.ViewModel.ClienteProyectoViewModel
 
 class FormFragment: Fragment() {
     private var _biding : FragmentFormularioPerforacionBinding? =null
     private val binding get() = _biding!!
-    val dao = PerforacionesApplication.database.perforacionDao()
-    val repository = PerforacionRepository(dao)
-    val factory = PeforacionViewModelFactory(repository)
+
     private val viewModel: PerforacionViewModel by activityViewModels {
         PeforacionViewModelFactory(
             PerforacionRepository(
                 PerforacionesApplication.database.perforacionDao()
             )
         )
+    }
+    private val clienteProyectoModel: ClienteProyectoViewModel by activityViewModels {
+        ClienteProyectoModelFactory(ClienteProyectoRepository(
+            PerforacionesApplication.database.clienteDao()
+        ))
     }
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -56,14 +63,52 @@ class FormFragment: Fragment() {
             cambiarAEditar()
             inicializarInputs()
         }
+        inicializarAutoComplets();
+        inicializarListeners();
+        limitarCampos()
+    }
+    private fun inicializarAutoComplets(){
         val opcionesFreatico: Array<String> = resources.getStringArray(R.array.valores_freatico)
         val adapterFreatico = ArrayAdapter(
             requireContext(),
             android.R.layout.simple_dropdown_item_1line,
             opcionesFreatico
         )
-        binding.spinnerNivelFreatico.setAdapter(adapterFreatico)
-        limitarCampos()
+        binding.spinnerNivelFreatico.setAdapter(adapterFreatico);
+        val opcionesCliente:Array<String> = arrayOf("Agregar nuevo cliente")
+        val adapterCliente = ArrayAdapter(
+            requireContext(),
+            android.R.layout.simple_dropdown_item_1line,
+            opcionesCliente
+        );
+        binding.autoCompleteTextCliente.setAdapter(adapterCliente)
+    }
+    private fun inicializarListeners(){
+        //Click listener si selecciono un ítem de la lista cliente
+        binding.autoCompleteTextCliente.setOnItemClickListener{ parent,view,position,id ->
+            val clienteSeleccionado = parent.getItemAtPosition(position);
+            if(clienteSeleccionado == "Agregar nuevo cliente"){
+                binding.autoCompleteTextCliente.setText("")
+                binding.btnAgregarCliente.visibility = View.VISIBLE
+                binding.btnCerrarAgregarCliente.visibility = View.VISIBLE
+            }
+        }
+        //Click listener si aprieto el botón cerrar
+        binding.btnCerrarAgregarCliente.setOnClickListener{
+            binding.btnAgregarCliente.visibility = View.GONE
+            binding.btnCerrarAgregarCliente.visibility = View.GONE
+        }
+        //Click listener si aprieto el botón agregar
+        binding.btnAgregarCliente.setOnClickListener{
+            val nombre:String = binding.autoCompleteTextCliente.text.toString()
+            var cliente:Cliente = Cliente(0,nombre,"","","")
+            val resultado:Boolean = clienteProyectoModel.agregarCliente(cliente);
+            if(resultado){
+                mostrarDialogoError("Cliente agregado","Se agrego satifactoriamente un cliente",requireContext())
+            }
+            binding.btnAgregarCliente.visibility = View.GONE
+            binding.btnCerrarAgregarCliente.visibility = View.GONE
+        }
     }
     private fun limitarCampos(){
         //Obtengo el input de profundidad
@@ -75,7 +120,7 @@ class FormFragment: Fragment() {
         binding.inputLecturaFinal.configurarLimitesMaximoDouble(6,0,30)
     }
     private fun limpiarFormulario() {
-        binding.inputCliente.setText("")
+        //binding.inputCliente.setText("")
         binding.inputProyecto.setText("")
         binding.inputAtencion.setText("")
         binding.inputProfundidad.setText("")
@@ -97,7 +142,7 @@ class FormFragment: Fragment() {
     private fun inicializarInputs(){
        try{
            val perforacion = viewModel.perforacionEdit ?:return
-           binding.inputCliente.setText(perforacion.cliente)
+          // binding.inputCliente.setText(perforacion.cliente)
            binding.inputAtencion.setText(perforacion.atencion)
            binding.inputProyecto.setText(perforacion.proyecto)
            binding.inputLocalizacion.setText(perforacion.localizacion)
@@ -147,8 +192,8 @@ class FormFragment: Fragment() {
         }
     }
     private fun chequeoDatosFormulario(): Boolean{
-        if(!binding.inputCliente.text.toString().isEmpty()
-            && !binding.inputAtencion.text.toString().isEmpty()
+        if(/*!binding.inputCliente.text.toString().isEmpty()
+            &&*/ !binding.inputAtencion.text.toString().isEmpty()
             && !binding.inputProyecto.text.toString().isEmpty()
             && !binding.inputLocalizacion.text.toString().isEmpty()
             && binding.inputNumeroPerforacion.text.toString().isEmpty()
@@ -165,7 +210,7 @@ class FormFragment: Fragment() {
     }
     private fun obtenerDatosDeLosInputs(): Perforacion? {
         try{
-            val cliente = binding.inputCliente.text.toString().trim().ifBlank { "PENDIENTE" }
+            //val cliente = binding.inputCliente.text.toString().trim().ifBlank { "PENDIENTE" }
             val atencion = binding.inputAtencion.text.toString().trim().ifBlank { "PENDIENTE" }
             val proyecto = binding.inputProyecto.text.toString().trim().ifBlank { "PENDIENTE" }
             val localizacion = binding.inputLocalizacion.text.toString().trim().ifBlank { "PENDIENTE" };
@@ -182,7 +227,7 @@ class FormFragment: Fragment() {
             if(viewModel.perforacionEdit != null && viewModel.modoProfundidadActual == PerforacionViewModel.ModoProfundidad.EDITAR ){
                 val p= Perforacion(
                     viewModel.perforacionEdit!!.id,"",fecha,
-                    "",cliente,atencion,proyecto,localizacion,fecha,numeroPerforacion
+                    "","cliente",atencion,proyecto,localizacion,fecha,numeroPerforacion
                     ,profundidad,coordenadaX,coordenadaY,
                     nivelFreatico,lecturaInicial,lecturaFinal,estadoTiempo)
                 viewModel.actualizarPerforacion(p)
@@ -192,7 +237,7 @@ class FormFragment: Fragment() {
                 return p
             }else{
                 val p= Perforacion(0,"",fecha,
-                    "",cliente,atencion,proyecto,localizacion,fecha,numeroPerforacion
+                    "","cliente",atencion,proyecto,localizacion,fecha,numeroPerforacion
                     ,profundidad,coordenadaX,coordenadaY,
                     nivelFreatico,lecturaInicial,lecturaFinal,estadoTiempo)
                 return p

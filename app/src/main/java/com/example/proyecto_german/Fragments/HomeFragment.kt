@@ -41,13 +41,12 @@ class HomeFragment: Fragment() {
          savedInstanceState: Bundle?
     ): View? {
          _biding = FragmentHomeBinding.inflate(inflater,container,false)
-         initRecyclerView()
          return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-       initRecyclerView()
+        initRecyclerView()
         observarPerforaciones()
         viewModel.obtenerPerforaciones()
         viewModel.modoProfundidadActual = PerforacionViewModel.ModoProfundidad.VER

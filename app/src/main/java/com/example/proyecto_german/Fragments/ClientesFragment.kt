@@ -5,56 +5,69 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.activityViewModels
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.proyecto_german.Adapters.Cliente.ClienteAdaptador
+import com.example.proyecto_german.Data.Application.PerforacionesApplication
 import com.example.proyecto_german.R
+import com.example.proyecto_german.Repository.ClienteProyectoRepository
+import com.example.proyecto_german.ViewModel.ClienteProyectoViewModel
+import com.example.proyecto_german.ViewModel.ClienteProyectoModelFactory
+import com.example.proyecto_german.databinding.FragmentClientesBinding
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
-
-/**
- * A simple [Fragment] subclass.
- * Use the [ClientesFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
 class ClientesFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
-
+    private var _binding:FragmentClientesBinding?=null
+    private val binding get() = _binding!!
+    private lateinit var adapter: ClienteAdaptador
+    private val viewModel: ClienteProyectoViewModel by activityViewModels{
+        ClienteProyectoModelFactory(
+            ClienteProyectoRepository(
+            PerforacionesApplication.database.clienteDao())
+        )
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
-        }
     }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_clientes, container, false)
+        _binding = FragmentClientesBinding.inflate(inflater,container,false)
+        return binding.root
     }
+    override fun onViewCreated(view:View,saveInstanceState:Bundle?){
+        super.onViewCreated(view,saveInstanceState);
+        iniciarListaClientes();
+        observarClientes()
+        viewModel.obtenerTodosLosClientes()
+    }
+    private fun iniciarListaClientes(){
+        adapter = ClienteAdaptador(
+           emptyList(),
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment ClientesFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            ClientesFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
-                }
-            }
+           clickEditar={
+
+           },
+           clickEliminar= {
+
+           },
+           clickSeleccion={
+
+           },
+           clickVerProyectos={
+
+           }
+       )
+        binding.rvClientes.layoutManager = LinearLayoutManager(requireContext()).apply{
+            reverseLayout = true
+            stackFromEnd = true
+        }
+        binding.rvClientes.adapter = adapter
+    }
+    private fun observarClientes(){
+        viewModel.clientes.observe(viewLifecycleOwner){
+            lista-> adapter.actualizarListaClientes(lista)
+        }
     }
 }

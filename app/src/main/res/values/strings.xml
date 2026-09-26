@@ -45,4 +45,15 @@
     <string name="paso">0.45</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="configuracion">Configuración</string>
+    <!--Lista de valores del clima-->
+    <string-array name="valor_clima">
+        <item>SOLEADO</item>
+        <item>PARCIALMENTE SOLEADO</item>
+        <item>NUBLADO</item>
+        <item>LLOVIZNA</item>
+        <item>LLUVIA</item>
+        <item>GRANIZO</item>
+        <item>AGREGAR NUEVO</item>
+    </string-array>
 </resources>

@@ -15,12 +15,12 @@ import com.example.proyecto_german.Model.Proyecto
 @Database(
     entities = [Perforacion::class, Profundidad::class, GolpesStp::class
                ,Cliente::class, Proyecto::class]
-    , version = 10,
+    , version = 16,
     exportSchema = false
 )
 @TypeConverters(DataConverters::class)
 abstract  class PerforacionesDatabase: RoomDatabase() {
     abstract fun perforacionDao(): PerforacionDAO
-    abstract fun ClienteDAO(): ClienteDAO
+    abstract fun clienteDao(): ClienteDAO
 
 }
