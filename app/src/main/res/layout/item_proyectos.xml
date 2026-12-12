@@ -75,17 +75,17 @@
             <!-- Editar -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnVerPerforacion"
-                style="@style/Widget.Material3.Button.ElevatedButton.Icon"
+                style="@style/Widget.Material3.Button.TonalButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="4dp"
-                android:layout_weight="1"
-                android:text="Perforacion"
+                android:layout_weight="1.2"
+                android:text="Perforación"
                 android:textSize="12sp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnEditarProyecto"
-                style="@style/Widget.Material3.Button.TonalButton"
+                style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
@@ -97,13 +97,14 @@
             <!-- Eliminar -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnEliminarProyecto"
-                style="@style/Widget.Material3.Button.TextButton"
+                style="@style/Widget.Material3.FloatingActionButton.Large.Tertiary"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
                 android:layout_weight="1"
                 android:text="Eliminar"
                 android:textColor="?attr/colorError"
+                android:backgroundTint="@color/bordo"
                 android:textSize="12sp" />
         </LinearLayout>
     </LinearLayout>

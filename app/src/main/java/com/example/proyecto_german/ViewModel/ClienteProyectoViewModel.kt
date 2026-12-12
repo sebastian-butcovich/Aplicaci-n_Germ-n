@@ -1,88 +1,76 @@
 package com.example.proyecto_german.ViewModel
 
-import androidx.core.content.ContentProviderCompat.requireContext
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.example.proyecto_german.Repository.ClienteProyectoRepository
-import com.example.proyecto_german.Model.Cliente
 import androidx.lifecycle.viewModelScope
+import com.example.proyecto_german.Model.Cliente
 import com.example.proyecto_german.Model.Proyecto
-import com.example.proyecto_german.Util.mostrarDialogoError
+import com.example.proyecto_german.Repository.ClienteProyectoRepository
 import kotlinx.coroutines.launch
 
 class ClienteProyectoViewModel(
-    private val repository:ClienteProyectoRepository): ViewModel() {
-    //------------------------  Variables - Clientes ---------------------------//
+    private val repository: ClienteProyectoRepository
+) : ViewModel() {
+
+    // --- Clientes ---
+
     private val _clientes = MutableLiveData<List<Cliente>>()
-
-    // Esta lista sirve para mostrar y dar seguimiento a los datos
     val clientes: LiveData<List<Cliente>> = _clientes
-    //Este es el cliente seleccionado del cual se tienen que mostrar los proyectos
-    private  var  clienteSeleccionado:Cliente? = null
-    //------------------------------------------------------------//
+    private var clienteSeleccionado: Cliente? = null
 
-    //------------------------- Variables - Proyectos ------------------------//
-    private val _proyectos = MutableLiveData<List<Proyecto>>();
-    val proyectos:LiveData<List<Proyecto>> = _proyectos
-    private  var proyectoSeleccionado:Proyecto? = null
-    //------------------------------------------------------------//
+    fun agregarCliente(cli: Cliente): Boolean {
+        if (cli.nombre.isEmpty()) return false
+        var result = false
+        viewModelScope.launch {
+            val idAux = repository.agregarCliente(cli)
+            result = idAux > 0
+        }
+        return result
+    }
 
-    // ----------------------- Funciones - Clientes -------------------------//
-    fun agregarCliente(cli:Cliente):Boolean{
-        var result:Boolean = false
-        if(cli.nombre.isEmpty()){
-            return result
-        }
-        viewModelScope.launch{
-           var idAux:Long = repository.agregarCliente(cli);
-            if(idAux >0){
-                result = true;
-            }else{
-                result = false;
-            }
-        }
-        return result;
-    }
-    fun obtenerTodosLosClientes(){
-        viewModelScope.launch{
-            _clientes.value = repository.obtenerClientes();
+    fun obtenerTodosLosClientes() {
+        viewModelScope.launch {
+            _clientes.value = repository.obtenerClientes()
         }
     }
-    fun getClientes():List<Cliente>?{
-        return clientes.value
-    }
-    public fun setClienteSeleccionado(c:Cliente){
-        this.clienteSeleccionado = c;
-    }
-    public fun getClienteSeleccionado():Cliente?{return clienteSeleccionado}
-    // ----------------------------------------------------------------------//
 
-    // -------------------------- Funciones - Proyectos ---------------------//
-    fun obtenerLosProyectosDeUnCliente(idCliente:Long){
-        viewModelScope.launch{
-            _proyectos.value = repository.listarProyectos(idCliente);
+    fun getClientes(): List<Cliente>? = clientes.value
+
+    fun setClienteSeleccionado(c: Cliente) {
+        clienteSeleccionado = c
+    }
+
+    fun getClienteSeleccionado(): Cliente? = clienteSeleccionado
+
+    // --- Proyectos ---
+
+    private val _proyectos = MutableLiveData<List<Proyecto>>()
+    val proyectos: LiveData<List<Proyecto>> = _proyectos
+    private var proyectoSeleccionado: Proyecto? = null
+
+    fun obtenerLosProyectosDeUnCliente(idCliente: Long) {
+        viewModelScope.launch {
+            _proyectos.value = repository.listarProyectos(idCliente)
         }
     }
-    fun agregarUnProyecto(p: Proyecto):Long{
-        var auxIdP:Long=0L
+
+    fun agregarUnProyecto(p: Proyecto): Long {
+        var auxIdP = 0L
         clienteSeleccionado?.id?.let {
-            if(it <=0){
-                auxIdP=-1;
-            }
+            if (it <= 0) auxIdP = -1
         }
         viewModelScope.launch {
-            auxIdP=repository.agregarProyectos(p);
+            auxIdP = repository.agregarProyectos(p)
         }
-        return auxIdP;
+        return auxIdP
     }
-    fun getProyectos():List<Proyecto>?{
-        return proyectos.value;
-    }
-    fun setProyectoSeleccionado(p:Proyecto){
-        proyectoSeleccionado = p;
-    }
-    fun getProyectoSeleccionado():Proyecto?{return proyectoSeleccionado}
-    // -----------------------------------------------------------------------//
-}
 
+    fun getProyectos(): List<Proyecto>? = proyectos.value
+
+    fun setProyectoSeleccionado(p: Proyecto) {
+        proyectoSeleccionado = p
+    }
+
+    fun getProyectoSeleccionado(): Proyecto? = proyectoSeleccionado
+}

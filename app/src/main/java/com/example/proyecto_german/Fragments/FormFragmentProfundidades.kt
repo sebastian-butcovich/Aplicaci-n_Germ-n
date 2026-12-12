@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
@@ -19,31 +18,27 @@ import com.example.proyecto_german.Repository.PerforacionRepository
 import com.example.proyecto_german.ViewModel.PeforacionViewModelFactory
 import com.example.proyecto_german.ViewModel.PerforacionViewModel
 import com.example.proyecto_german.databinding.FragmentProfundidadesBinding
-import com.google.android.material.floatingactionbutton.FloatingActionButton
-import kotlin.getValue
 
-class FormFragmentProfundidades: Fragment() {
-    private var _biding : FragmentProfundidadesBinding ? =null
-    private val binding get() = _biding!!
+class FormFragmentProfundidades : Fragment() {
+
+    private var _binding: FragmentProfundidadesBinding? = null
+    private val binding get() = _binding!!
+    private lateinit var adapter: ProfundiadAdapter
+
     private val viewModel: PerforacionViewModel by activityViewModels {
         PeforacionViewModelFactory(
-            PerforacionRepository(
-                PerforacionesApplication.database.perforacionDao()
-            )
+            PerforacionRepository(PerforacionesApplication.database.perforacionDao())
         )
     }
-    private lateinit var adapter: ProfundiadAdapter
+
+    // --- Ciclo de vida ---
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
-        _biding = FragmentProfundidadesBinding.inflate(inflater,container,false)
-        binding.root.findViewById<FloatingActionButton>(R.id.button_floting_add).setOnClickListener {
-            //Tengo que limpiar la lista de golpes y la profundidad
-            viewModel.limpiarAgregarProfundidad()
-            findNavController().navigate(R.id.action_formFragmentProfundidades_to_formFragmentProfundidad)
-        }
+    ): View {
+        _binding = FragmentProfundidadesBinding.inflate(inflater, container, false)
         return binding.root
     }
 
@@ -51,68 +46,81 @@ class FormFragmentProfundidades: Fragment() {
         super.onViewCreated(view, savedInstanceState)
         initRecyclerView()
         observerAdapter()
-        guardarDatos()
+        configurarBotones()
     }
 
-    private fun guardarDatos() {
-        binding.root.findViewById<Button>(R.id.boton_guardar).setOnClickListener {
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+
+    // --- Configuración de lista y acciones ---
+
+    private fun configurarBotones() {
+        binding.buttonFlotingAdd.setOnClickListener {
+            viewModel.limpiarAgregarProfundidad()
+            findNavController().navigate(R.id.action_formFragmentProfundidades_to_formFragmentProfundidad)
+        }
+
+        binding.botonGuardar.setOnClickListener {
             viewModel.agregarPerforacion()
-            Toast.makeText(requireContext(),"Base de datos guardada",Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), "Base de datos guardada", Toast.LENGTH_SHORT).show()
             viewModel.modoProfundidadActual = viewModel.modoProfundidadAnterior
-            findNavController().navigate(R.id.action_formFragmentProfundidades_to_homeFragment)        }
+            findNavController().navigate(R.id.action_formFragmentProfundidades_to_homeFragment)
+        }
     }
 
-    private fun initRecyclerView(){
-        adapter = ProfundiadAdapter(emptyList(),
-            onClickListener = {profundidad ->
-                onItemSelected(profundidad)
+    private fun initRecyclerView() {
+        adapter = ProfundiadAdapter(
+            profundidades = emptyList(),
+            onClickListener = { profundidad ->
+                Toast.makeText(requireContext(), profundidad.descripcion, Toast.LENGTH_SHORT).show()
             },
-            onClickVerGolpes = {profundidad ->
-                viewModel.modoProfundidadAnterior = viewModel.modoProfundidadActual
-                viewModel.modoProfundidadActual = PerforacionViewModel.ModoProfundidad.VER
-                viewModel.abrirGolpesParaVisualizar(profundidad)
-                findNavController().navigate(R.id.action_formFragmentProfundidades_to_formFragmentProfundidad)
+            onClickVerGolpes = { profundidad ->
+                navegarAProfundidad(profundidad, PerforacionViewModel.ModoProfundidad.VER)
             },
-            onClickEditar = {profundidad ->
-                viewModel.modoProfundidadAnterior = viewModel.modoProfundidadActual
-                viewModel.modoProfundidadActual = PerforacionViewModel.ModoProfundidad.EDITAR
-                viewModel.abrirGolpesParaVisualizar(profundidad)
-                findNavController().navigate(R.id.action_formFragmentProfundidades_to_formFragmentProfundidad)
+            onClickEditar = { profundidad ->
+                navegarAProfundidad(profundidad, PerforacionViewModel.ModoProfundidad.EDITAR)
             },
-            onClickEliminar = {profundidad ->
-                val builder = AlertDialog.Builder(requireContext())
-                builder.setTitle("Eliminar Profundidad")
-                builder.setMessage("¿Desea eliminar esta profundidad?")
-                builder.setPositiveButton("Sí"){
-                        dialog, which ->
-                    viewModel.eliminarProfundidad(profundidad)
-                }
-                builder.setNegativeButton("No"){dialog, which ->
-                    dialog.dismiss()
-                }
-                val dialog: AlertDialog = builder.create()
-                dialog.show()
-            })
+            onClickEliminar = { profundidad ->
+                mostrarDialogoEliminar(profundidad)
+            }
+        )
         binding.listaProfundidad.layoutManager = LinearLayoutManager(requireContext()).apply {
             reverseLayout = true
             stackFromEnd = true
         }
         binding.listaProfundidad.adapter = adapter
     }
-    fun onItemSelected(profundidad: Profundidad){
-        Toast.makeText(requireContext(),profundidad.descripcion,Toast.LENGTH_SHORT).show()
+
+    private fun navegarAProfundidad(
+        profundidad: Profundidad,
+        modo: PerforacionViewModel.ModoProfundidad
+    ) {
+        viewModel.modoProfundidadAnterior = viewModel.modoProfundidadActual
+        viewModel.modoProfundidadActual = modo
+        viewModel.abrirGolpesParaVisualizar(profundidad)
+        findNavController().navigate(R.id.action_formFragmentProfundidades_to_formFragmentProfundidad)
     }
-    private fun observerAdapter(){
-        viewModel.profundidadesConGolpes.observe(viewLifecycleOwner){
-            listaConGolpes->
-            val listaProfundidades = listaConGolpes.map{it.profundidad}
-            adapter.updateList(listaProfundidades)
+
+    private fun mostrarDialogoEliminar(profundidad: Profundidad) {
+        AlertDialog.Builder(requireContext())
+            .setTitle("Eliminar Profundidad")
+            .setMessage("¿Desea eliminar esta profundidad?")
+            .setPositiveButton("Sí") { _, _ ->
+                viewModel.eliminarProfundidad(profundidad)
+            }
+            .setNegativeButton("No") { dialog, _ ->
+                dialog.dismiss()
+            }
+            .show()
+    }
+
+    // --- Observadores ---
+
+    private fun observerAdapter() {
+        viewModel.profundidadesConGolpes.observe(viewLifecycleOwner) { listaConGolpes ->
+            adapter.updateList(listaConGolpes.map { it.profundidad })
         }
     }
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _biding = null
-    }
-
-
 }
