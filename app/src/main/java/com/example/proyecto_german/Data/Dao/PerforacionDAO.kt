@@ -13,8 +13,8 @@ import com.example.proyecto_german.Model.Temporales.ProfundidadConGolpes
 
 @Dao
 interface PerforacionDAO {
-    @Query("SELECT * FROM perforaciones")
-    suspend fun getAllPerforaciones(): List<Perforacion>
+    @Query("SELECT * FROM perforaciones WHERE idProyecto=:idP")
+    suspend fun getAllPerforaciones(idP:Long): List<Perforacion>
     @Query("SELECT * FROM profundidades where perforacionId=:idPerforacion ")
     suspend fun obtenerProfundidadesDeUnaPerforacion( idPerforacion:Long):List<Profundidad>
     @Insert
@@ -103,5 +103,8 @@ interface PerforacionDAO {
             }
         }
     }
-
+    //---------------------------- Obtener las perforaciones que tengan un proyecto -------------//
+    @Query("SELECT * FROM Perforaciones WHERE idProyecto=:idProyecto")
+    suspend fun obtenerPerforacionesConProyecto(idProyecto:Long):List<Perforacion>;
+    //-------------------------------------------------------------------------------------------//
 }

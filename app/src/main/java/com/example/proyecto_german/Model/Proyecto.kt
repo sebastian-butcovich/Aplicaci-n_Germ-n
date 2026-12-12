@@ -3,6 +3,7 @@ package com.example.proyecto_german.Model
 import androidx.room.Embedded
 import androidx.room.Entity
 import androidx.room.ForeignKey
+import androidx.room.Index
 import androidx.room.PrimaryKey
 import androidx.room.Relation
 
@@ -15,20 +16,12 @@ import androidx.room.Relation
             childColumns = ["clienteId"],
             onDelete = ForeignKey.CASCADE
         )
-    ]
+    ],
+    indices = [Index(value = ["clienteId"])]
 )
 data class Proyecto(
     @PrimaryKey(autoGenerate = true)
     val id: Long,
     val nombre: String,
     val clienteId:Long
-)
-data class ClienteConProyecto(
-    @Embedded
-    val cliente: Cliente,
-    @Relation(
-        parentColumn = "id",
-        entityColumn = "clienteId"
-    )
-    val proyecto: List<Proyecto>
 )

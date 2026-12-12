@@ -37,10 +37,10 @@
       </SelectionState>
       <SelectionState runConfigName="androidTest">
         <option name="selectionMode" value="DROPDOWN" />
-        <DropdownSelection timestamp="2026-07-23T01:27:08.951037633Z">
+        <DropdownSelection timestamp="2026-11-07T19:41:13.058074121Z">
           <Target type="DEFAULT_BOOT">
             <handle>
-              <DeviceId pluginId="PhysicalDevice" identifier="serial=RFCW41FY7BE" />
+              <DeviceId pluginId="LocalEmulator" identifier="path=/home/sebastian/.android/avd/Medium_Phone.avd" />
             </handle>
           </Target>
         </DropdownSelection>

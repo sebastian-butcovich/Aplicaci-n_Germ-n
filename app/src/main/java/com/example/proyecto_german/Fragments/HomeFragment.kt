@@ -13,6 +13,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.proyecto_german.Adapters.Perforacion.PerforacionAdapter
 import com.example.proyecto_german.Data.Application.PerforacionesApplication
+import com.example.proyecto_german.Data.Database.PerforacionesDatabase.Companion.getDatabase
 import com.example.proyecto_german.Model.Perforacion.Perforacion
 import com.example.proyecto_german.R
 import com.example.proyecto_german.Repository.PerforacionRepository
@@ -48,10 +49,15 @@ class HomeFragment: Fragment() {
         super.onViewCreated(view, savedInstanceState)
         initRecyclerView()
         observarPerforaciones()
-        viewModel.obtenerPerforaciones()
+        viewModel.obtenerPerforaciones(viewModel.getIdProyectoActual())
         viewModel.modoProfundidadActual = PerforacionViewModel.ModoProfundidad.VER
     }
     private fun initRecyclerView(){
+        val bundle:Bundle? = arguments;
+        if(bundle != null){
+            val idProyecto = bundle.getLong("idProyecto",0L)
+            viewModel.setIdProyectoActual(idProyecto)
+        }
         adapter = PerforacionAdapter(emptyList(),
             onClickListener = {perforacion->
                 onItemSelected(perforacion)

@@ -13,9 +13,14 @@ class PerforacionRepository(private val dao: PerforacionDAO) {
     ){
         dao.insertarPerforacionCompleta(perforacion,profundiadConGolpes)
     }
-    suspend fun  obtenerPerforaciones():List<Perforacion>{
-        return dao.getAllPerforaciones()
+    suspend fun  obtenerPerforaciones(idProyecto:Long):List<Perforacion>{
+        return dao.getAllPerforaciones(idProyecto)
     }
+    //-------------------- Funciones para obtener proyectos --------------------------------------//
+    suspend fun obtenerPerforacionesDeUnProyecto(idProyecto:Long):List<Perforacion>{
+        return dao.obtenerPerforacionesConProyecto(idProyecto)
+    }
+    //--------------------------------------------------------------------------------------------//
     suspend fun obtenerProfundiadesDeUnaPerforacion(idPerforacion:Long):List<Profundidad>{
         return dao.obtenerProfundidadesDeUnaPerforacion(idPerforacion)
     }

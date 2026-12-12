@@ -18,6 +18,7 @@ class PerforacionViewModel(
     private val _perforacion = MutableLiveData<Perforacion?>()
     var perforacionEdit: Perforacion? = null
 
+
     //Esta estructura va a guardar la lista de perforaciones.
     private val _perforaciones = MutableLiveData<List<Perforacion>>()
 
@@ -26,6 +27,7 @@ class PerforacionViewModel(
 
     //Profundidades y golpes
     private val _profundidadGolpes = MutableLiveData<List<ProfundidadConGolpes>>(emptyList())
+    private var idProyecto:Long = -1L;
     val profundidadesConGolpes: LiveData<List<ProfundidadConGolpes>> get() = _profundidadGolpes
     var profundidadActual: Profundidad? = null
     val golpesActuales = mutableListOf<GolpesStp>()
@@ -42,9 +44,15 @@ class PerforacionViewModel(
 
     var modoProfundidadActual = ModoProfundidad.CREAR
     var modoProfundidadAnterior = ModoProfundidad.CREAR
-    fun obtenerPerforaciones() {
+    fun setIdProyectoActual(idProyectoA:Long){
+        this.idProyecto = idProyectoA
+    }
+    fun getIdProyectoActual():Long{
+        return this.idProyecto;
+    }
+    fun obtenerPerforaciones(idProyecto:Long) {
         viewModelScope.launch {
-            _perforaciones.value = repository.obtenerPerforaciones()
+            _perforaciones.value = repository.obtenerPerforaciones(idProyecto)
         }
     }
 
@@ -211,7 +219,7 @@ class PerforacionViewModel(
     fun eliminarPerforacion(perforacion: Perforacion) {
         viewModelScope.launch {
             repository.eliminarPerforacion(perforacion.id)
-            obtenerPerforaciones()
+            obtenerPerforaciones(perforacion.idProyecto)
         }
     }
 

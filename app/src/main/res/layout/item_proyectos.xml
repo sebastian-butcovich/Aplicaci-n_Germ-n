@@ -74,7 +74,7 @@
 
             <!-- Editar -->
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnVerProyecto"
+                android:id="@+id/btnVerPerforacion"
                 style="@style/Widget.Material3.Button.ElevatedButton.Icon"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"

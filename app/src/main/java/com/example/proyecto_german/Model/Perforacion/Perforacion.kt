@@ -1,10 +1,24 @@
 package com.example.proyecto_german.Model.Perforacion
 
 import androidx.room.Entity
+import androidx.room.ForeignKey
+import androidx.room.Index
 import androidx.room.PrimaryKey
 import java.util.Date
+import com.example.proyecto_german.Model.Proyecto
 
-@Entity(tableName ="perforaciones")
+@Entity(tableName ="perforaciones",
+    foreignKeys=[
+        ForeignKey(
+            entity = Proyecto::class,
+            parentColumns = ["id"],
+            childColumns = ["idProyecto"],
+            onDelete = ForeignKey.CASCADE
+
+        )
+    ],
+    indices = [Index(value = ["idProyecto"])]
+)
 data class Perforacion(
     @PrimaryKey(autoGenerate = true)
     val id: Long=0,
@@ -23,5 +37,6 @@ data class Perforacion(
     val nivelFreatico: Boolean,
     val lecturaInicial: Double,
     val lecturaFinal: Double,
-    val estadoDelTiempo:String
+    val estadoDelTiempo:String,
+    val idProyecto:Long
 )

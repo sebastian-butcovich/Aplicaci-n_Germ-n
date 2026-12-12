@@ -1,14 +1,17 @@
 package com.example.proyecto_german.Fragments
 
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.activityViewModels
+import androidx.navigation.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.proyecto_german.Adapters.Cliente.ClienteAdaptador
 import com.example.proyecto_german.Data.Application.PerforacionesApplication
+import com.example.proyecto_german.Data.Database.PerforacionesDatabase.Companion.getDatabase
 import com.example.proyecto_german.R
 import com.example.proyecto_german.Repository.ClienteProyectoRepository
 import com.example.proyecto_german.ViewModel.ClienteProyectoViewModel
@@ -55,8 +58,12 @@ class ClientesFragment : Fragment() {
            clickSeleccion={
 
            },
-           clickVerProyectos={
-
+           clickVerProyectos= { cliente ->
+               Log.i("Prueba", "Esto se ejecuta?")
+               val bundle = Bundle().apply{
+                   putLong("clienteId",cliente.id)
+               }
+               view?.findNavController()?.navigate(R.id.action_clientesFragment_to_proyectosFragment,bundle)
            }
        )
         binding.rvClientes.layoutManager = LinearLayoutManager(requireContext()).apply{

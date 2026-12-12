@@ -6,18 +6,14 @@ import com.example.proyecto_german.Data.Database.PerforacionesDatabase
 
 class PerforacionesApplication: Application() {
     companion object {
-        lateinit var database: PerforacionesDatabase
-            private set
+        val database: PerforacionesDatabase by lazy{
+            PerforacionesDatabase.getDatabase(instance.applicationContext)
+        }
+        private lateinit var instance: PerforacionesApplication
     }
 
     override fun onCreate() {
         super.onCreate()
-        database = Room.databaseBuilder(
-            applicationContext,
-            PerforacionesDatabase::class.java,
-            "PerforacionesDatabase"
-        )
-            .fallbackToDestructiveMigration(false)
-            .build()
+        instance = this;
     }
 }

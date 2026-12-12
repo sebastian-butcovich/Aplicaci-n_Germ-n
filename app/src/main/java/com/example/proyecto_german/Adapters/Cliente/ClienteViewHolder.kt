@@ -18,5 +18,17 @@ class ClienteViewHolder(view: View): RecyclerView.ViewHolder(view) {
         binding.tvNombreEmpresa.text = if(clienteModel.empresa.equals("")){"EMPRESA PENDIENTE"}else{clienteModel.empresa}
         binding.tvTelefonoCliente.text = if(clienteModel.telefono.equals("")){"TÉLEFONO PENDIENTE"}else{clienteModel.telefono}
         binding.tvEmailCliente.text = if(clienteModel.email.equals("")){"EMAIL PENDIENTE"}else{clienteModel.email}
+        binding.btnVerProyectos.setOnClickListener {
+            clickVerProyectos(clienteModel)
+        }
+        binding.btnVerDetalles.setOnClickListener{
+            clickSeleccion(clienteModel)
+        }
+        binding.btnEditarCliente.setOnClickListener{
+            clickEditar(clienteModel)
+        }
+        binding.btnEliminarCliente.setOnClickListener{
+            clickEliminar(clienteModel)
+        }
     }
 }
