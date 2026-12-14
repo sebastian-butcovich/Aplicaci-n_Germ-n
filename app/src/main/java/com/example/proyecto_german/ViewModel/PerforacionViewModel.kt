@@ -76,6 +76,7 @@ class PerforacionViewModel(
             } else {
                 repository.acutliarPerforacionConProfundidad(perforacion, profundidades)
             }
+            setIdProyectoActual(perforacion.idProyecto);
             _perforacion.postValue(null)
             _profundidadGolpes.postValue(emptyList())
             _golpesLiveData.postValue(emptyList())

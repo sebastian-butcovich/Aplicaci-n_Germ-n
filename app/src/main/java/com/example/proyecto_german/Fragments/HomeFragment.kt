@@ -15,8 +15,11 @@ import com.example.proyecto_german.Adapters.Perforacion.PerforacionAdapter
 import com.example.proyecto_german.Data.Application.PerforacionesApplication
 import com.example.proyecto_german.Model.Perforacion.Perforacion
 import com.example.proyecto_german.R
+import com.example.proyecto_german.Repository.ClienteProyectoRepository
 import com.example.proyecto_german.Repository.PerforacionRepository
 import com.example.proyecto_german.Util.ManipularExcel
+import com.example.proyecto_german.ViewModel.ClienteProyectoModelFactory
+import com.example.proyecto_german.ViewModel.ClienteProyectoViewModel
 import com.example.proyecto_german.ViewModel.PeforacionViewModelFactory
 import com.example.proyecto_german.ViewModel.PerforacionViewModel
 import com.example.proyecto_german.databinding.FragmentHomeBinding
@@ -31,6 +34,11 @@ class HomeFragment : Fragment() {
     private val viewModel: PerforacionViewModel by activityViewModels {
         PeforacionViewModelFactory(
             PerforacionRepository(PerforacionesApplication.database.perforacionDao())
+        )
+    }
+    private val clienteProyectoModel: ClienteProyectoViewModel by activityViewModels{
+        ClienteProyectoModelFactory(
+            ClienteProyectoRepository(PerforacionesApplication.database.clienteDao())
         )
     }
 

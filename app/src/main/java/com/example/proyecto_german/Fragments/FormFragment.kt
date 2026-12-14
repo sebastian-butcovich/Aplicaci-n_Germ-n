@@ -33,6 +33,8 @@ import java.util.Locale
 
 private const val OPCION_CLIENTE_NUEVO = "Agregar un nuevo cliente"
 private const val OPCION_PROYECTO_NUEVO = "Agregar un nuevo proyecto"
+private const val OPCION_SIN_CLIENTE = "Sin Cliente"
+private const val OPCION_SIN_PROYECTO = "Sin Proyecto"
 
 class FormFragment : Fragment() {
 
@@ -161,8 +163,9 @@ class FormFragment : Fragment() {
     }
 
     private fun limpiarFormulario() {
-        binding.autoCompleteTextCliente.setText("Clientes")
-        binding.autoCompleteTextProyecto.setText("Proyectos")
+        binding.autoCompleteTextCliente.setText("Sin Cliente")
+        binding.autoCompleteTextProyecto.setText("Sin Proyecto")
+        binding.autoCompleteTextProyecto.isEnabled = false;
         binding.inputAtencion.setText("")
         binding.inputProfundidad.setText("")
         binding.inputEstadoTiempo.setText("")
@@ -225,6 +228,13 @@ class FormFragment : Fragment() {
                     if (cli.id > 0) {
                         clienteProyectoModel.obtenerLosProyectosDeUnCliente(cli.id)
                     }
+                    if(clienteSeleccionado == OPCION_SIN_CLIENTE){
+                        binding.autoCompleteTextProyecto.isEnabled = false;
+                        binding.autoCompleteTextProyecto.setText(OPCION_SIN_PROYECTO);
+                    }else{
+                        binding.autoCompleteTextProyecto.isEnabled = true;
+                    }
+
                 }
             }
         }
@@ -257,7 +267,7 @@ class FormFragment : Fragment() {
 
     private fun configurarListenersProyecto() {
         binding.autoCompleteTextProyecto.setOnItemClickListener { parent, _, position, _ ->
-            val proyectoSeleccionado = parent.getItemAtPosition(position)
+            val proyectoSeleccionado:String = parent.getItemAtPosition(position).toString()
             if (proyectoSeleccionado == OPCION_PROYECTO_NUEVO) {
                 binding.autoCompleteTextProyecto.dismissDropDown()
                 activarModoCreacion(
@@ -265,6 +275,13 @@ class FormFragment : Fragment() {
                     binding.btnAgregarProyecto,
                     binding.btnCerrarAgregarProyectos
                 )
+            }else{
+                clienteProyectoModel.getProyectos()
+                    ?.find { it.nombre == proyectoSeleccionado }
+                    ?.let { proyecto ->
+                        viewModel.setIdProyectoActual(proyecto.id)
+                        clienteProyectoModel.setProyectoSeleccionado(proyecto)
+                    }
             }
         }
 
@@ -302,10 +319,19 @@ class FormFragment : Fragment() {
 
     private fun configurarBotonesAccion() {
         binding.botonContinuar.setOnClickListener {
-            val perforacion = obtenerDatosDeLosInputs() ?: return@setOnClickListener
-            viewModel.establecerPerforacionActual(perforacion)
-            viewModel.limpiarProfundidades()
-            findNavController().navigate(R.id.action_formFragment_to_formFragmentProfundidades)
+            val textoCliente = binding.autoCompleteTextCliente.text.toString();
+            val textoProyecto = binding.autoCompleteTextProyecto.text.toString()
+            if(textoCliente != OPCION_SIN_CLIENTE
+                && textoProyecto == OPCION_SIN_PROYECTO
+            ) {
+                mostrarDialogoError("Error de carga","No se puede ingresar una perforación con cliente y sin proyecto, debe seleccionar un proyecto o crearlo, en caso contrario debe seleccionar sin cliente",this.requireContext())
+            }else{
+                val perforacion = obtenerDatosDeLosInputs() ?: return@setOnClickListener
+                viewModel.establecerPerforacionActual(perforacion)
+                viewModel.limpiarProfundidades()
+                findNavController().navigate(R.id.action_formFragment_to_formFragmentProfundidades)
+            }
+
         }
 
         binding.botonEditar.setOnClickListener {
@@ -377,7 +403,7 @@ class FormFragment : Fragment() {
                     revision = "",
                     cliente = "SIN CLIENTE",
                     atencion = atencion,
-                    proyecto = proyecto,
+                    proyecto = "SIN PROYECTO",
                     localizacion = localizacion,
                     fecha = fecha,
                     numeroPerforacion = numeroPerforacion,
