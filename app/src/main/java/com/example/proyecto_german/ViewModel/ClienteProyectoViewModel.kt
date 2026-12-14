@@ -73,4 +73,11 @@ class ClienteProyectoViewModel(
     }
 
     fun getProyectoSeleccionado(): Proyecto? = proyectoSeleccionado
+    fun eliminarProyecto(proyecto:Proyecto):Boolean{
+        var resultado:Boolean=false;
+        viewModelScope.launch{
+             resultado = repository.eliminarProyecto(proyecto)
+        }
+        return resultado;
+    }
 }

@@ -1,6 +1,7 @@
 package com.example.proyecto_german.Data.Dao
 
 import androidx.room.Dao
+import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
 import com.example.proyecto_german.Model.Cliente
@@ -19,5 +20,7 @@ interface ClienteProyectoDAO {
     suspend fun listarProyectos(id:Long):List<Proyecto>
     @Insert
     suspend fun agregarProyecto(p:Proyecto):Long
+    @Delete
+    suspend fun eliminarProyecto(proyecto:Proyecto):Int
     //--------------------------------------------------------------------//
 }

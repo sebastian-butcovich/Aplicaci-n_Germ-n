@@ -20,5 +20,8 @@ class ClienteProyectoRepository(private val clienteProyectoDao: ClienteProyectoD
     suspend fun agregarProyectos(p:Proyecto):Long{
         return clienteProyectoDao.agregarProyecto(p);
     }
+    suspend fun eliminarProyecto(proyecto:Proyecto):Boolean{
+        return clienteProyectoDao.eliminarProyecto(proyecto) >0
+    }
     //-------------------------------------------------------------------------------//
 }
