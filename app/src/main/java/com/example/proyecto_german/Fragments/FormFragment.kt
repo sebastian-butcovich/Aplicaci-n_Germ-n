@@ -375,7 +375,7 @@ class FormFragment : Fragment() {
                     codigo = "",
                     fechaRevision = fecha,
                     revision = "",
-                    cliente = "cliente",
+                    cliente = "SIN CLIENTE",
                     atencion = atencion,
                     proyecto = proyecto,
                     localizacion = localizacion,
